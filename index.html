@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>绿意春风 - 工作台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 登录/注册模态框 -->
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-box">
+            <div class="auth-header">
+                <h2><i class="fas fa-leaf"></i> 绿意春风</h2>
+                <p>欢迎回来，请登录您的账户</p>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">登录</button>
+                <button class="auth-tab" data-tab="register">注册</button>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> 邮箱</label>
+                    <input type="email" id="loginEmail" placeholder="请输入邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> 密码</label>
+                    <input type="password" id="loginPassword" placeholder="请输入密码" required>
+                </div>
+                <button type="submit" class="btn-primary">登录</button>
+            </form>
+            <form id="registerForm" class="auth-form hidden">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> 用户名</label>
+                    <input type="text" id="regUsername" placeholder="请输入用户名" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> 邮箱</label>
+                    <input type="email" id="regEmail" placeholder="请输入邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> 密码</label>
+                    <input type="password" id="regPassword" placeholder="请输入密码" required>
+                </div>
+                <button type="submit" class="btn-primary">注册</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 付费模态框 -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content payment-box">
+            <div class="payment-header">
+                <h2><i class="fas fa-crown"></i> 升级会员</h2>
+                <button class="close-btn" onclick="closePaymentModal()">&times;</button>
+            </div>
+            <div class="payment-plans">
+                <div class="plan-card">
+                    <h3>月度会员</h3>
+                    <div class="plan-price">¥29<span>/月</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 无限任务创建</li>
+                        <li><i class="fas fa-check"></i> 高级数据统计</li>
+                        <li><i class="fas fa-check"></i> 客户回访提醒</li>
+                    </ul>
+                    <button class="btn-plan" onclick="subscribe('monthly')">立即订阅</button>
+                </div>
+                <div class="plan-card featured">
+                    <div class="plan-badge">推荐</div>
+                    <h3>年度会员</h3>
+                    <div class="plan-price">¥199<span>/年</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 包含月度会员所有功能</li>
+                        <li><i class="fas fa-check"></i> 专属客服支持</li>
+                        <li><i class="fas fa-check"></i> 数据导出功能</li>
+                        <li><i class="fas fa-check"></i> 节省 ¥149</li>
+                    </ul>
+                    <button class="btn-plan" onclick="subscribe('yearly')">立即订阅</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主应用容器 -->
+    <div id="app" class="app hidden">
+        <!-- 移动端顶部栏 -->
+        <div class="mobile-header">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1><i class="fas fa-leaf"></i> 绿意春风</h1>
+            <button class="user-menu-btn" onclick="toggleUserMenu()">
+                <i class="fas fa-user-circle"></i>
+            </button>
+        </div>
+
+        <!-- 左侧导航栏 -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h1><i class="fas fa-leaf"></i> 绿意春风</h1>
+                <button class="sidebar-close" onclick="toggleSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="task-entry">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>任务录入</span>
+                </a>
+                <a href="#" class="nav-item" data-page="daily-list">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>每日工作清单</span>
+                </a>
+                <a href="#" class="nav-item" data-page="customer-follow">
+                    <i class="fas fa-handshake"></i>
+                    <span>客户回访情况</span>
+                </a>
+                <a href="#" class="nav-item" data-page="weekly-tasks">
+                    <i class="fas fa-calendar-week"></i>
+                    <span>每周工作任务</span>
+                </a>
+                <a href="#" class="nav-item" data-page="monthly-tasks">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>每月工作任务</span>
+                </a>
+                <a href="#" class="nav-item" data-page="fitness-plan">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>健身计划</span>
+                </a>
+                <a href="#" class="nav-item" data-page="study-plan">
+                    <i class="fas fa-book"></i>
+                    <span>学习计划</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="currentUser">用户</span>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-upgrade" id="upgradeBtn" onclick="openPaymentModal()">
+                        <i class="fas fa-crown"></i> 升级会员
+                    </button>
+                    <button class="btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> 退出
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 遮罩层 -->
+        <div id="overlay" class="overlay" onclick="toggleSidebar()"></div>
+
+        <!-- 右侧内容区域 -->
+        <main class="main-content">
+            <!-- 任务录入 -->
+            <section id="task-entry" class="page active">
+                <div class="page-header">
+                    <h2><i class="fas fa-plus-circle"></i> 任务录入</h2>
+                </div>
+                <div class="card">
+                    <form id="taskEntryForm" class="task-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>任务名称</label>
+                                <input type="text" id="taskName" placeholder="请输入任务名称" required>
+                            </div>
+                            <div class="form-group">
+                                <label>任务类型</label>
+                                <select id="taskType">
+                                    <option value="daily">每日工作</option>
+                                    <option value="weekly">每周工作</option>
+                                    <option value="monthly">每月工作</option>
+                                    <option value="fitness">健身计划</option>
+                                    <option value="study">学习计划</option>
+                                    <option value="customer">客户回访</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>优先级</label>
+                                <select id="taskPriority">
+                                    <option value="high">高</option>
+                                    <option value="medium" selected>中</option>
+                                    <option value="low">低</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>截止日期</label>
+                                <input type="date" id="taskDeadline" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>任务描述</label>
+                            <textarea id="taskDesc" rows="3" placeholder="请输入任务详细描述..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> 保存任务
+                        </button>
+                    </form>
+                </div>
+                <div class="card recent-tasks">
+                    <h3><i class="fas fa-history"></i> 最近录入</h3>
+                    <div id="recentTasksList" class="task-list"></div>
+                </div>
+            </section>
+
+            <!-- 每日工作清单 -->
+            <section id="daily-list" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-clipboard-list"></i> 每日工作清单</h2>
+                    <div class="date-display" id="currentDate"></div>
+                </div>
+                <div class="card">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="dailyProgress"></div>
+                        <span class="progress-text" id="dailyProgressText">0%</span>
+                    </div>
+                    <div id="dailyTaskList" class="checklist"></div>
+                    <div class="empty-state" id="dailyEmpty">
+                        <i class="fas fa-clipboard"></i>
+                        <p>今日暂无任务，去任务录入添加吧</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 客户回访情况 -->
+            <section id="customer-follow" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-handshake"></i> 客户回访情况</h2>
+                    <button class="btn-secondary" onclick="openCustomerModal()">
+                        <i class="fas fa-plus"></i> 添加客户
+                    </button>
+                </div>
+                <div class="card">
+                    <div class="filter-bar">
+                        <input type="text" id="customerSearch" placeholder="搜索客户姓名或公司...">
+                        <select id="followStatus">
+                            <option value="all">全部状态</option>
+                            <option value="pending">待回访</option>
+                            <option value="done">已回访</option>
+                            <option value="overdue">已逾期</option>
+                        </select>
+                    </div>
+                    <div id="customerList" class="customer-list"></div>
+                </div>
+            </section>
+
+            <!-- 每周工作任务 -->
+            <section id="weekly-tasks" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-calendar-week"></i> 每周工作任务</h2>
+                    <div class="week-nav">
+                        <button onclick="changeWeek(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <span id="weekRange"></span>
+                        <button onclick="changeWeek(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="week-days">
+                        <div class="day-column" data-day="1">
+                            <div class="day-header">周一</div>
+                            <div class="day-tasks" id="weekDay1"></div>
+                        </div>
+                        <div class="day-column" data-day="2">
+                            <div class="day-header">周二</div>
+                            <div class="day-tasks" id="weekDay2"></div>
+                        </div>
+                        <div class="day-column" data-day="3">
+                            <div class="day-header">周三</div>
+                            <div class="day-tasks" id="weekDay3"></div>
+                        </div>
+                        <div class="day-column" data-day="4">
+                            <div class="day-header">周四</div>
+                            <div class="day-tasks" id="weekDay4"></div>
+                        </div>
+                        <div class="day-column" data-day="5">
+                            <div class="day-header">周五</div>
+                            <div class="day-tasks" id="weekDay5"></div>
+                        </div>
+                        <div class="day-column weekend" data-day="6">
+                            <div class="day-header">周六</div>
+                            <div class="day-tasks" id="weekDay6"></div>
+                        </div>
+                        <div class="day-column weekend" data-day="0">
+                            <div class="day-header">周日</div>
+                            <div class="day-tasks" id="weekDay0"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 每月工作任务 -->
+            <section id="monthly-tasks" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-calendar-alt"></i> 每月工作任务</h2>
+                    <div class="month-nav">
+                        <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <span id="monthDisplay"></span>
+                        <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div id="monthlyCalendar" class="month-calendar"></div>
+                </div>
+                <div class="card">
+                    <h3>本月任务概览</h3>
+                    <div id="monthlyOverview" class="month-overview"></div>
+                </div>
+            </section>
+
+            <!-- 健身计划 -->
+            <section id="fitness-plan" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-dumbbell"></i> 健身计划</h2>
+                    <button class="btn-secondary" onclick="openFitnessModal()">
+                        <i class="fas fa-plus"></i> 添加计划
+                    </button>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <i class="fas fa-fire"></i>
+                        <div class="stat-value" id="totalWorkouts">0</div>
+                        <div class="stat-label">总锻炼次数</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-value" id="totalMinutes">0</div>
+                        <div class="stat-label">总时长(分钟)</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-value" id="completedWorkouts">0</div>
+                        <div class="stat-label">已完成</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>本周健身安排</h3>
+                    <div id="fitnessList" class="fitness-list"></div>
+                </div>
+            </section>
+
+            <!-- 学习计划 -->
+            <section id="study-plan" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-book"></i> 学习计划</h2>
+                    <button class="btn-secondary" onclick="openStudyModal()">
+                        <i class="fas fa-plus"></i> 添加计划
+                    </button>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <i class="fas fa-book-open"></i>
+                        <div class="stat-value" id="totalStudy">0</div>
+                        <div class="stat-label">学习项目</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-hourglass-half"></i>
+                        <div class="stat-value" id="totalStudyHours">0</div>
+                        <div class="stat-label">总时长(小时)</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div class="stat-value" id="completedStudy">0</div>
+                        <div class="stat-label">已完成</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>学习进度</h3>
+                    <div id="studyList" class="study-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 客户模态框 -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加客户回访</h3>
+                <button class="close-btn" onclick="closeCustomerModal()">&times;</button>
+            </div>
+            <form id="customerForm" class="modal-form">
+                <div class="form-group">
+                    <label>客户姓名</label>
+                    <input type="text" id="custName" required>
+                </div>
+                <div class="form-group">
+                    <label>公司名称</label>
+                    <input type="text" id="custCompany">
+                </div>
+                <div class="form-group">
+                    <label>联系电话</label>
+                    <input type="tel" id="custPhone">
+                </div>
+                <div class="form-group">
+                    <label>回访日期</label>
+                    <input type="date" id="custDate" required>
+                </div>
+                <div class="form-group">
+                    <label>回访内容</label>
+                    <textarea id="custContent" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">保存</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 健身模态框 -->
+    <div id="fitnessModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加健身计划</h3>
+                <button class="close-btn" onclick="closeFitnessModal()">&times;</button>
+            </div>
+            <form id="fitnessForm" class="modal-form">
+                <div class="form-group">
+                    <label>锻炼项目</label>
+                    <input type="text" id="fitnessName" placeholder="如：跑步、力量训练..." required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>时长(分钟)</label>
+                        <input type="number" id="fitnessDuration" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>类型</label>
+                        <select id="fitnessType">
+                            <option value="cardio">有氧运动</option>
+                            <option value="strength">力量训练</option>
+                            <option value="flexibility">柔韧性</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>计划日期</label>
+                    <input type="date" id="fitnessDate" required>
+                </div>
+                <button type="submit" class="btn-primary">保存</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 学习模态框 -->
+    <div id="studyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加学习计划</h3>
+                <button class="close-btn" onclick="closeStudyModal()">&times;</button>
+            </div>
+            <form id="studyForm" class="modal-form">
+                <div class="form-group">
+                    <label>学习主题</label>
+                    <input type="text" id="studyName" placeholder="如：JavaScript高级编程..." required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>预计时长(小时)</label>
+                        <input type="number" id="studyHours" min="0.5" step="0.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>分类</label>
+                        <select id="studyCategory">
+                            <option value="tech">技术</option>
+                            <option value="language">语言</option>
+                            <option value="business">商业</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>目标完成日期</label>
+                    <input type="date" id="studyDate" required>
+                </div>
+                <button type="submit" class="btn-primary">保存</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 提示消息 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
